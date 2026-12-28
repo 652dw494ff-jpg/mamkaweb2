@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADAMCOVÁ – účetnictví, daňové poradenství a mzdová agenda. Profesionální péče o vaše finance od roku 1998.">
+  <meta name="theme-color" content="#10263f">
+  <title>ADAMCOVÁ | Účetnictví, daně a mzdy</title>
+  <meta name="theme-color" content="#17245B">
+  <style>
+    :root{--navy:#10263f;--navy2:#193b59;--blue:#477da5;--gold:#c8a96e;--ink:#17283a;--muted:#667587;--paper:#f6f7f8;--line:#e4e9ee;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--gold),#e6d3ad,var(--blue))}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,38,63,.08)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:27px;letter-spacing:-1.6px;font-weight:300;color:var(--navy)}.brand span{color:var(--blue)}
+    .brand small{display:block;font-size:9px;letter-spacing:3px;font-weight:700;color:#8290a0;margin-top:-5px}
+    nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600;color:#526174}
+    nav a{transition:.2s}nav a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:13px 20px;background:var(--navy);color:white;font-size:13px;font-weight:650;transition:.25s;border:1px solid var(--navy)}
+    .nav-cta:hover,.btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:570px;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.02)}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(71,125,165,.32),transparent 70%);right:13%;bottom:-100px}
+    .hero-inner{position:relative;z-index:1;max-width:760px;padding:100px 0}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#d8c49c;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;font-weight:700}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(42px,6.3vw,76px);line-height:1.08;letter-spacing:-2.8px;font-weight:350;margin:26px 0 22px}
+    h1 em{font-style:normal;color:#d8c49c}
+    .hero p{font-size:17px;color:#d2dbe4;max-width:580px;margin:0 0 34px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.outline{background:transparent;border-color:rgba(255,255,255,.45)}
+    .hero-note{margin-top:58px;color:#aab8c6;font-size:12px;letter-spacing:.5px}
+    .hero-note strong{color:#fff;font-size:15px;margin-right:8px}
+    section{padding:100px 0}.section-head{max-width:650px;margin-bottom:48px}.kicker{color:var(--blue);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;font-weight:750}
+    h2{font-size:clamp(32px,4vw,48px);line-height:1.16;letter-spacing:-1.6px;font-weight:400;color:var(--navy);margin:13px 0 16px}
+    .lead{font-size:16px;color:var(--muted);margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .intro-panel{background:var(--paper);padding:48px;position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+    .intro-panel:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--gold)}
+    .big-year{font-size:76px;letter-spacing:-4px;color:var(--navy);font-weight:300;line-height:1}.intro-panel p{max-width:390px;color:var(--muted);margin:20px 0 0}
+    .services{background:var(--paper)}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:white;border:1px solid var(--line);padding:32px 28px;min-height:250px;transition:.25s}
+    .service:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,38,63,.08);border-color:#c8d4df}
+    .service-icon{width:46px;height:46px;border:1px solid #d6e0e8;color:var(--blue);display:grid;place-items:center;border-radius:50%;font-size:20px}
+    .service h3{font-size:20px;font-weight:550;color:var(--navy);margin:24px 0 8px}.service p{font-size:14px;color:var(--muted);margin:0}
+    .promise{background:var(--navy);color:white}.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .promise h2{color:#fff}.promise .lead{color:#c3cfda}.promise-list{display:grid;gap:20px}
+    .promise-item{display:flex;gap:17px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:18px}
+    .check{color:var(--gold);font-size:19px}.promise-item strong{display:block;font-size:15px}.promise-item span:last-child{font-size:13px;color:#b9c6d1}
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .person{border:1px solid var(--line);padding:27px 20px;background:white;min-height:185px}
+    .avatar{width:48px;height:48px;display:grid;place-items:center;background:#edf2f6;color:var(--navy);border-radius:50%;font-weight:700;letter-spacing:.5px}
+    .person h3{font-size:16px;margin:17px 0 4px;color:var(--navy);font-weight:600}.person p{font-size:12px;color:var(--muted);margin:0}
+    .person-contact{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+    .person-contact div{min-width:0}
+    .person-contact span{display:block;color:#8793a0;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+    .person-contact a{display:block;color:var(--blue);font-size:12px;overflow-wrap:anywhere}
+    .person-contact a:hover{text-decoration:underline}
+    .team-note{font-size:12px;color:#8793a0;margin-top:22px}
+    .contact{background:var(--paper)}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px}
+    .contact-card{background:var(--navy);color:white;padding:38px}.contact-card h3{font-size:22px;font-weight:400;margin:0 0 24px}
+    .contact-line{padding:15px 0;border-top:1px solid rgba(255,255,255,.16)}.contact-line small{display:block;color:#aebdca;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.contact-line strong{font-size:15px;font-weight:500}
+    .form{background:white;border:1px solid var(--line);padding:38px}.form h3{margin:0 0 22px;font-weight:450;font-size:23px;color:var(--navy)}
+    label{display:block;font-size:12px;font-weight:650;color:#536477;margin:14px 0 6px}input,textarea{width:100%;border:1px solid #dce3e9;background:#fbfcfd;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);border-radius:3px;outline:none}
+    input:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:115px;resize:vertical}.form small{display:block;color:#8a96a2;font-size:11px;margin:12px 0}
+    footer{background:#0b1c2e;color:#aab8c5;padding:30px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot b{color:#fff;font-weight:500}
+    .fade{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @media(max-width:850px){nav{display:none;position:absolute;top:82px;left:0;right:0;background:#fff;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.intro-grid,.promise-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.service-grid{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}.hero{min-height:520px}}
+    @media(max-width:540px){.container{width:min(100% - 32px,1160px)}.nav{height:72px}.brand{font-size:24px}.hero-inner{padding:78px 0}.hero p{font-size:15px}.hero-note{margin-top:42px}section{padding:72px 0}.service-grid,.team-grid{grid-template-columns:1fr}.service{min-height:0}.intro-panel{padding:32px;min-height:270px}.big-year{font-size:62px}.contact-card,.form{padding:27px}.foot{flex-direction:column;align-items:flex-start}}
+
+    /* ADAMCOVÁ 1.8 — moderní vizuální identita */
+    :root{
+      --navy:#173b3a;--navy2:#245653;--blue:#397c75;--gold:#c66f4e;
+      --ink:#203332;--muted:#687977;--paper:#f4f3ed;--line:#e1e5df;--white:#fff;
+      --cream:#faf9f5;--mint:#e7efea;--coral:#c66f4e;
+    }
+    body{background:var(--cream);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);letter-spacing:-.01em}
+    .topline{height:4px;background:linear-gradient(90deg,#c66f4e,#e2ad87,#397c75)}
+    header{background:rgba(250,249,245,.9);border-bottom:1px solid rgba(23,59,58,.09)}
+    .nav{height:88px}
+    .brand{font-size:29px;font-weight:750;letter-spacing:-1.8px;color:var(--navy)}
+    .brand span{color:var(--coral)}
+    .brand small{font-size:9px;letter-spacing:2.5px;color:#71827d;font-weight:750;margin-top:-2px}
+    nav{gap:28px;color:#526763;font-size:13px}
+    nav a{position:relative;padding:9px 0}
+    nav a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--coral);transition:width .25s}
+    nav a:hover:after{width:100%}
+    nav a:hover{color:var(--navy)}
+    .nav-cta,.btn{border-radius:999px;padding:14px 23px;background:var(--navy);border:1px solid var(--navy);font-size:13px;letter-spacing:0;box-shadow:0 6px 16px rgba(23,59,58,.10)}
+    .nav-cta:hover,.btn:hover{background:var(--coral);border-color:var(--coral);transform:translateY(-3px);box-shadow:0 10px 24px rgba(198,111,78,.2)}
+    .menu{color:var(--navy)}
+    .hero{min-height:630px;background:var(--paper);color:var(--navy)}
+    .hero:before{width:590px;height:590px;right:-115px;top:-120px;border:1px solid rgba(23,59,58,.13);box-shadow:0 0 0 55px rgba(23,59,58,.025),0 0 0 110px rgba(23,59,58,.02)}
+    .hero:after{width:390px;height:390px;right:9%;bottom:-190px;background:radial-gradient(circle,rgba(198,111,78,.19),transparent 70%)}
+    .hero-inner{max-width:790px;padding:112px 0 105px}
+    .eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px}
+    .eyebrow:before{height:2px;background:var(--coral);width:38px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,6.6vw,82px);line-height:1.04;letter-spacing:-3.5px;font-weight:400;color:var(--navy);margin:28px 0 25px}
+    h1 em{color:var(--coral);font-style:italic}
+    .hero p{color:#5d716d;font-size:17px;line-height:1.8;max-width:600px}
+    .btn.gold{background:var(--coral);border-color:var(--coral);color:white}
+    .btn.gold:hover{background:var(--navy);border-color:var(--navy)}
+    .btn.outline{color:var(--navy);border-color:#b9c9c1;background:transparent;box-shadow:none}
+    .btn.outline:hover{color:white;border-color:var(--navy);background:var(--navy)}
+    .hero-note{color:#71827d;margin-top:54px}
+    .hero-note strong{color:var(--navy)}
+    section{padding:108px 0}
+    .section-head{max-width:690px;margin-bottom:50px}
+    .kicker{color:var(--coral);font-size:10px;letter-spacing:2.5px}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(35px,4vw,51px);line-height:1.12;letter-spacing:-1.8px;font-weight:400;color:var(--navy)}
+    .lead{color:#687977;line-height:1.85}
+    .intro-grid{gap:90px}
+    .intro-panel{background:var(--mint);border-radius:4px 34px 4px 4px;padding:52px;min-height:350px}
+    .intro-panel:before{width:5px;background:var(--coral);border-radius:0 4px 4px 0}
+    .big-year{font-family:Georgia,"Times New Roman",serif;font-size:90px;color:var(--navy);letter-spacing:-5px}
+    .services{background:#eeefea}
+    .service-grid{gap:18px}
+    .service{border:1px solid #e3e6df;border-radius:5px 22px 5px 5px;padding:34px 30px;min-height:255px;box-shadow:0 4px 15px rgba(23,59,58,.025)}
+    .service:hover{transform:translateY(-7px);box-shadow:0 20px 42px rgba(23,59,58,.09);border-color:#b9d0c7}
+    .service-icon{width:52px;height:52px;border:0;border-radius:16px;background:#e8f0eb;color:var(--blue);font-size:0}
+    .service-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .service h3{color:var(--navy);font-size:19px;margin:25px 0 9px}
+    .service p{line-height:1.8}
+    .promise{background:var(--navy);position:relative;overflow:hidden}
+    .promise:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-150px;bottom:-260px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+    .promise-grid{position:relative;z-index:1;gap:90px}
+    .promise h2{color:#fff}.promise .kicker{color:#e5a487}.promise .lead{color:#c6d4ce}
+    .promise-item{border-color:rgba(255,255,255,.15);padding-bottom:21px}
+    .check{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:11px;background:rgba(255,255,255,.1);color:#e5a487;font-size:16px}
+    .team-grid{gap:18px}
+    .person{border:1px solid var(--line);border-radius:5px 20px 5px 5px;padding:28px 22px;background:#fff;transition:transform .3s,box-shadow .3s}
+    .person:hover{transform:translateY(-5px);box-shadow:0 16px 35px rgba(23,59,58,.08)}
+    .avatar{border-radius:15px;background:#e8f0eb;color:var(--navy);font-size:13px}
+    .person h3{color:var(--navy)}
+    .person-contact a{color:var(--blue)}
+    .contact{background:#eeefea}
+    .contact-grid{gap:26px}
+    .contact-card{background:var(--navy);border-radius:5px 26px 5px 5px;padding:42px}
+    .contact-card h3{font-family:Georgia,"Times New Roman",serif;font-size:29px}
+    .contact-line{border-color:rgba(255,255,255,.15)}
+    .contact-line small{color:#a9c2b9}
+    .contact-line strong a:hover{color:#f0b49a}
+    .form{border:1px solid #e1e5df;border-radius:5px 26px 5px 5px;padding:42px;box-shadow:0 8px 26px rgba(23,59,58,.035)}
+    .form h3{font-family:Georgia,"Times New Roman",serif;font-size:29px}
+    label{color:#526763}
+    input,textarea{border:1px solid #dce4de;background:#fbfcf9;border-radius:9px;padding:14px 15px}
+    input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(57,124,117,.10)}
+    .form .btn{cursor:pointer}
+    footer{background:#102c2b;color:#b8c9c2;padding:34px 0}
+    footer b{color:#fff}
+    .fade{animation:heroEnter .9s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes heroEnter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:850px){
+      .nav{height:78px}nav{top:78px;background:var(--cream)}
+      .hero{min-height:550px}.hero-inner{padding:90px 0}
+      .intro-grid,.promise-grid,.contact-grid{gap:35px}
+    }
+    @media(max-width:540px){
+      .nav{height:72px}.brand{font-size:25px}
+      .hero{min-height:0}.hero-inner{padding:78px 0}
+      h1{font-size:clamp(44px,12vw,61px);letter-spacing:-2.4px}
+      section{padding:76px 0}
+      .intro-panel{padding:34px;min-height:280px}
+      .big-year{font-size:70px}
+      .contact-card,.form{padding:29px}
+    }
+
+
+    :root{
+      --navy:#17245B;--navy2:#263A82;--blue:#3154A5;--gold:#D6EAF7;
+      --ink:#20294B;--muted:#66708A;--paper:#F3F8FC;--line:#DCE6F0;--white:#fff;
+      --cream:#fff;--mint:#E7F2FA;--coral:#DCEBFA;
+    }
+    body{background:#fff;color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;letter-spacing:0}
+    .topline{height:4px;background:var(--navy)}
+    header{background:#fff;border-bottom:1px solid #e8edf3;box-shadow:0 3px 14px rgba(23,36,91,.045)}
+    .nav{height:82px;display:grid;grid-template-columns:1fr auto auto;gap:32px}
+    .brand{display:flex;flex-direction:column;gap:3px;color:var(--navy);font-size:27px;font-weight:800;letter-spacing:-1.4px}
+    .brand-main{color:var(--navy)}
+    .brand small{font-size:9px;letter-spacing:2px;color:#75809A;font-weight:700;margin:0}
+    .header-tools{display:flex;align-items:center;gap:22px}
+    .header-tool{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:13px;font-weight:650;white-space:nowrap}
+    .header-tool svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    nav{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:30px;font-size:13px;font-weight:650;color:var(--navy)}
+    nav a{padding:10px 0;transition:color .2s}
+    nav a:hover{color:#5278C4}
+    .nav-cta{grid-column:3;grid-row:2;align-self:center;white-space:nowrap;border-radius:999px;background:#DCEBFA;color:var(--navy);border:1px solid #DCEBFA;padding:11px 20px;font-size:13px;font-weight:700;transition:.2s}
+    .nav-cta:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .quick-nav{background:#E7F2FA;border-top:1px solid #edf3f8}
+    .quick-nav-inner{display:flex;gap:36px;align-items:center;min-height:48px;overflow-x:auto;white-space:nowrap}
+    .quick-nav a{font-size:12px;color:#263A72;font-weight:650}
+    .quick-nav a:hover{color:#5278C4}
+    .menu{display:none;border:0;background:transparent;color:var(--navy);padding:8px}
+    .menu svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .hero{min-height:520px;background:linear-gradient(112deg,#17245B 0%,#243779 66%,#3154A5 100%);color:#fff}
+    .hero:before{width:540px;height:540px;right:-120px;top:-160px;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 58px rgba(255,255,255,.035),0 0 0 116px rgba(255,255,255,.025)}
+    .hero:after{width:360px;height:360px;right:13%;bottom:-200px;background:radial-gradient(circle,rgba(180,218,245,.25),transparent 70%)}
+    .hero-inner{max-width:780px;padding:92px 0}
+    .eyebrow{color:#C7E4F7;letter-spacing:1.8px;font-size:11px}
+    .eyebrow:before{background:#BBDDF2;width:30px;height:2px}
+    h1{font-family:Arial,"Segoe UI",sans-serif;font-size:clamp(43px,5.7vw,72px);line-height:1.08;letter-spacing:-2.7px;font-weight:750;color:#fff;margin:25px 0 20px}
+    h1 em{color:#D8EDFC;font-style:normal}
+    .hero p{color:#E2EAF7;line-height:1.8;font-size:16px;max-width:610px}
+    .btn,.nav-cta{box-shadow:none}
+    .btn{border-radius:7px;background:#fff;color:var(--navy);border-color:#fff;padding:14px 22px}
+    .btn:hover{background:#DCEBFA;border-color:#DCEBFA;color:var(--navy);transform:translateY(-2px)}
+    .btn.gold{background:#DCEBFA;border-color:#DCEBFA;color:var(--navy)}
+    .btn.gold:hover{background:#fff;border-color:#fff}
+    .btn.outline{border:1px solid rgba(255,255,255,.6);color:#fff;background:transparent}
+    .btn.outline:hover{background:#fff;color:var(--navy)}
+    .hero-note{color:#D3DFF0;margin-top:45px}
+    .hero-note strong{color:#fff}
+    section{padding:88px 0}
+    .section-head{max-width:700px;margin-bottom:42px}
+    .kicker{color:#4165AD;font-size:11px;letter-spacing:1.8px}
+    h2{font-family:Arial,"Segoe UI",sans-serif;color:var(--navy);font-weight:750;letter-spacing:-1.4px;font-size:clamp(31px,3.8vw,45px)}
+    .lead{color:#64708A;line-height:1.8}
+    .intro-grid{gap:64px}
+    .intro-panel{background:#E7F2FA;border-radius:12px;padding:42px;min-height:310px}
+    .intro-panel:before{width:5px;background:#6C91C8}
+    .big-year{font-size:76px;font-weight:800;color:var(--navy);letter-spacing:-4px}
+    .services{background:#F3F8FC}
+    .service-grid{gap:18px}
+    .service{border:1px solid #E1EAF3;border-radius:11px;padding:30px 27px;min-height:235px;box-shadow:0 3px 14px rgba(23,36,91,.025);transition:transform .25s,box-shadow .25s,border-color .25s}
+    .service:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(23,36,91,.09);border-color:#B8CDE5}
+    .service-icon{width:50px;height:50px;border:0;border-radius:12px;background:#E7F2FA;color:#263A82}
+    .service-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .service h3{font-size:18px;color:var(--navy);font-weight:700;margin:21px 0 8px}
+    .service p{line-height:1.75}
+    .promise{background:#17245B;position:relative;overflow:hidden}
+    .promise:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-150px;bottom:-260px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
+    .promise-grid{position:relative;z-index:1;gap:70px}
+    .promise h2{color:#fff}.promise .kicker{color:#C7E4F7}.promise .lead{color:#D2DCEE}
+    .promise-item{border-color:rgba(255,255,255,.16);padding-bottom:20px}
+    .check{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:9px;background:rgba(255,255,255,.12);color:#D8EDFC;font-size:16px}
+    .team-grid{gap:16px}
+    .person{border:1px solid #E1EAF3;border-radius:11px;padding:25px 20px;background:#fff;transition:transform .25s,box-shadow .25s}
+    .person:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,36,91,.08)}
+    .avatar{border-radius:12px;background:#E7F2FA;color:var(--navy);font-size:13px}
+    .person h3{color:var(--navy);font-weight:700}
+    .person-contact{gap:9px}
+    .person-contact span{display:flex;align-items:center;gap:6px;color:#75809A}.person-contact span:before{content:"";display:inline-block;width:13px;height:13px;background-size:contain;background-repeat:no-repeat;opacity:.8}.team-phone-label:before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23263A82%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6.6 3.8 9 3.2l2 4.7-2 1.5a15 15 0 0 0 5.6 5.6l1.5-2 4.7 2-.6 2.4a2 2 0 0 1-2.1 1.5A16.5 16.5 0 0 1 5.1 5.9a2 2 0 0 1 1.5-2.1Z%27/%3E%3C/svg%3E")}.team-email-label:before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23263A82%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%275%27 width=%2718%27 height=%2714%27 rx=%272%27/%3E%3Cpath d=%27m4 7 8 6 8-6%27/%3E%3C/svg%3E")}
+    .person-contact a{color:#3154A5}
+    .contact{background:#F3F8FC}
+    .contact-grid{gap:24px}
+    .contact-card{background:#17245B;border-radius:12px;padding:37px}
+    .contact-card h3{font-family:Arial,"Segoe UI",sans-serif;font-weight:750;font-size:24px}
+    .contact-line{border-color:rgba(255,255,255,.16);padding:14px 0}
+    .contact-line small{display:flex;align-items:center;gap:9px;color:#C5D8F1;letter-spacing:1px}
+    .contact-line small svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .contact-line strong{font-size:15px}
+    .contact-line a:hover{color:#C7E4F7}
+    .form{border:1px solid #DFE8F1;border-radius:12px;padding:37px;box-shadow:0 5px 20px rgba(23,36,91,.035)}
+    .form h3{font-family:Arial,"Segoe UI",sans-serif;font-weight:750;font-size:24px;color:var(--navy)}
+    label{color:#52617E}
+    input,textarea{border:1px solid #DCE5EF;background:#FBFDFF;border-radius:7px;padding:13px 14px}
+    input:focus,textarea:focus{border-color:#5278C4;box-shadow:0 0 0 3px rgba(82,120,196,.12)}
+    .form .btn{background:var(--navy);color:#fff;border-color:var(--navy);border-radius:7px;cursor:pointer}
+    .form .btn:hover{background:#3154A5;border-color:#3154A5;color:#fff}
+    footer{background:#101A46;color:#C3CDE0;padding:31px 0}
+    footer b{color:#fff}
+    .fade{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:850px){
+      .nav{height:auto;min-height:76px;grid-template-columns:1fr auto;gap:8px 14px;padding-top:12px;padding-bottom:12px}
+      .header-tools{display:none}
+      nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);grid-column:1/3;grid-row:auto;z-index:5}
+      nav.open{display:flex}
+      .nav-cta{display:none}
+      .menu{display:block;grid-column:2;grid-row:1}
+      .quick-nav-inner{gap:24px;min-height:44px}
+      .hero{min-height:500px}
+      .intro-grid,.promise-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
+      .service-grid{grid-template-columns:1fr 1fr}
+      .team-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:540px){
+      .container{width:min(100% - 32px,1160px)}
+      .brand{font-size:24px}
+      .brand small{font-size:8px}
+      .hero{min-height:0}
+      .hero-inner{padding:72px 0}
+      h1{font-size:clamp(40px,11vw,57px);letter-spacing:-2px}
+      .hero p{font-size:15px}
+      .hero-note{margin-top:35px}
+      section{padding:68px 0}
+      .service-grid,.team-grid{grid-template-columns:1fr}
+      .service{min-height:0}
+      .intro-panel{padding:30px;min-height:260px}
+      .big-year{font-size:64px}
+      .contact-card,.form{padding:27px}
+      .quick-nav-inner{gap:20px}
+      .quick-nav a{font-size:11px}
+      .foot{flex-direction:column;align-items:flex-start}
+    }
+
+  
+    /* ADAMCOVÁ 2.0 – oprava hlavičky: jedna přehledná navigace bez překryvu */
+    header{background:#fff!important}
+    .nav{
+      height:auto!important;
+      min-height:0!important;
+      display:grid!important;
+      grid-template-columns:minmax(220px,1fr) auto!important;
+      grid-template-rows:76px 52px!important;
+      align-items:center!important;
+      column-gap:28px!important;
+      row-gap:0!important;
+    }
+    .brand{
+      grid-column:1!important;grid-row:1!important;
+      display:flex!important;flex-direction:column!important;
+      align-self:center!important;justify-self:start!important;
+      color:#17245B!important;font-size:28px!important;
+      font-weight:850!important;letter-spacing:-1.1px!important;
+      line-height:1.05!important;opacity:1!important;
+    }
+    .brand .brand-main{color:#17245B!important;font-weight:850!important}
+    .brand small{color:#687493!important;font-size:9px!important;letter-spacing:2px!important;margin-top:5px!important}
+    .header-tools{
+      grid-column:2!important;grid-row:1!important;
+      display:flex!important;align-items:center!important;justify-self:end!important;
+      gap:26px!important;
+    }
+    .header-tool{color:#17245B!important}
+    nav#navigation{
+      grid-column:1!important;grid-row:2!important;
+      display:flex!important;align-items:center!important;align-self:stretch!important;
+      gap:30px!important;position:static!important;padding:0!important;
+      background:transparent!important;border:0!important;
+      color:#17245B!important;white-space:nowrap!important;
+    }
+    nav#navigation a{color:#17245B!important;font-size:13px!important;font-weight:700!important;padding:12px 0!important}
+    .nav-cta{
+      grid-column:2!important;grid-row:2!important;
+      justify-self:end!important;align-self:center!important;
+      display:inline-flex!important;margin:0!important;
+      background:#E7F2FA!important;color:#17245B!important;
+      border:1px solid #D9E8F5!important;box-shadow:none!important;
+      padding:11px 20px!important;
+    }
+    .nav-cta:hover{background:#17245B!important;color:#fff!important}
+    .quick-nav{display:none!important}
+    .menu{display:none!important}
+    @media(max-width:850px){
+      .nav{
+        grid-template-columns:minmax(0,1fr) auto!important;
+        grid-template-rows:72px auto!important;
+        padding:0!important;
+      }
+      .header-tools{display:none!important}
+      nav#navigation{
+        display:none!important;grid-column:1/3!important;grid-row:2!important;
+        position:absolute!important;top:72px!important;left:0!important;right:0!important;
+        z-index:30!important;padding:20px 24px!important;background:#fff!important;
+        border-bottom:1px solid #DCE6F0!important;white-space:normal!important;
+        align-items:flex-start!important;gap:18px!important;
+      }
+      nav#navigation.open{display:flex!important}
+      .nav-cta{display:none!important}
+      .menu{display:block!important;grid-column:2!important;grid-row:1!important;justify-self:end!important}
+    }
+    @media(max-width:540px){
+      .nav{grid-template-rows:68px auto!important}
+      nav#navigation{top:68px!important}
+      .brand{font-size:24px!important}
+    }
+
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#domu"><span class="brand-main">ADAMCOVÁ</span><small>ÚČETNICTVÍ · DANĚ · MZDY</small></a>
+    <div class="header-tools">
+      <a href="tel:+420606114787" class="header-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 9 3.2l2 4.7-2 1.5a15 15 0 0 0 5.6 5.6l1.5-2 4.7 2-.6 2.4a2 2 0 0 1-2.1 1.5A16.5 16.5 0 0 1 5.1 5.9a2 2 0 0 1 1.5-2.1Z"/></svg><span>606 114 787</span></a>
+      <a href="mailto:sona@adamcova.com" class="header-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Napište nám</span></a>
+    </div>
+    <nav id="navigation"><a href="#domu">Domů</a><a href="#o-nas">O kanceláři</a><a href="#sluzby">Naše služby</a><a href="#tym">Náš tým</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="nav-cta" href="#kontakt">Kontaktujte nás <span>→</span></a>
+    <button class="menu" aria-label="Otevřít navigaci" onclick="document.getElementById('navigation').classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="quick-nav"><div class="container quick-nav-inner">
+    <a href="#sluzby">Účetnictví</a><a href="#sluzby">Daňové poradenství</a><a href="#sluzby">Mzdová agenda</a><a href="#o-nas">O společnosti</a><a href="#kontakt">Kontaktní údaje</a>
+  </div></div>
+</header>
+<main>
+  <section class="hero" id="domu">
+    <div class="container"><div class="hero-inner fade">
+      <div class="eyebrow">Účetní kancelář · Starobělská 1937/4</div>
+      <h1>Účetnictví a daně<br><em>s jistotou a přehledem.</em></h1>
+      <p>Poskytujeme účetní, daňové a mzdové služby podnikatelům a společnostem. Stavíme na dlouholetých zkušenostech, odborném přístupu a srozumitelné komunikaci.</p>
+      <div class="hero-actions"><a class="btn gold" href="#sluzby">Objevte naše služby&nbsp; →</a><a class="btn outline" href="#kontakt">Spojte se s námi</a></div>
+      <div class="hero-note"><strong>Zkušenosti od roku 1998</strong> odborný přístup a dlouhodobá spolupráce</div>
+    </div></div>
+  </section>
+
+  <section id="o-nas">
+    <div class="container intro-grid">
+      <div><div class="kicker">O společnosti</div><h2>Odborné zázemí pro vaše účetnictví a daně.</h2>
+        <p class="lead">Od roku 1998 poskytujeme služby v oblasti účetnictví a daňového poradenství. Spolupracujeme s malými, středními i většími podnikatelskými subjekty. Zajišťujeme vedení účetnictví, zpracování mzdové agendy a odbornou podporu v daňových záležitostech.</p>
+      </div>
+      <div class="intro-panel"><div><div class="big-year">1998</div><div class="kicker">Rok, kdy začal náš příběh</div></div><p>Klientům poskytujeme podporu při jednání se správcem daně a pomáháme jim orientovat se v účetních a daňových povinnostech. Důraz klademe na pečlivost, důvěru a dlouhodobou spolupráci.</p></div>
+    </div>
+  </section>
+
+  <section class="services" id="sluzby">
+    <div class="container"><div class="section-head"><div class="kicker">Co pro vás zajistíme</div><h2>Účetní a daňové služby pro podnikatele.</h2><p class="lead">Zajišťujeme odborné zpracování účetní a mzdové agendy a podporu v daňové oblasti podle potřeb vašeho podnikání.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Vedení účetnictví</h3><p>Kompletní zpracování účetnictví pro podnikatele a společnosti. Přehledně, pečlivě a v souladu s platnými povinnostmi.</p></article>
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 10 5l4 9 2-4 4 9"/><path d="M3 19h18"/></svg></div><h3>Daňové poradenství</h3><p>Odborná pomoc v daňové oblasti, daňová přiznání a zastupování klientů při jednání se správcem daně.</p></article>
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Zpracování mezd</h3><p>Mzdová agenda a související administrativní činnosti pro zaměstnavatele.</p></article>
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg></div><h3>Daňový dohled</h3><p>Podpora při plnění daňových povinností a orientaci v komunikaci s finančními úřady.</p></article>
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M22 12h-2"/></svg></div><h3>Podpora podnikatelů</h3><p>Spolupráce s malými, středními i většími podnikatelskými subjekty podle jejich potřeb.</p></article>
+        <article class="service"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>Individuální přístup</h3><p>Nejprve poznáme vaše potřeby a následně nastavíme spolupráci, která vám bude dávat smysl.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise">
+    <div class="container promise-grid">
+      <div><div class="kicker">Proč Adamcová</div><h2>Spolehlivý partner pro účetnictví a daně.</h2><p class="lead">Naším cílem je poskytovat kvalitní a přehledné služby, které vám pomohou plnit účetní a daňové povinnosti a věnovat se vašemu podnikání.</p></div>
+      <div class="promise-list">
+        <div class="promise-item"><span class="check">✓</span><div><strong>Zkušenosti od roku 1998</strong><span>Dlouhodobá praxe v účetnictví a daňovém poradenství.</span></div></div>
+        <div class="promise-item"><span class="check">✓</span><div><strong>Komplexní servis</strong><span>Účetnictví, daně i mzdová agenda na jednom místě.</span></div></div>
+        <div class="promise-item"><span class="check">✓</span><div><strong>Osobní spolupráce</strong><span>Individuální přístup a srozumitelná komunikace.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tym">
+    <div class="container"><div class="section-head"><div class="kicker">Náš tým</div><h2>Odborný tým pro každodenní účetní a mzdovou agendu.</h2><p class="lead">Náš tým zajišťuje zpracování účetní a mzdové agendy a související administrativní podporu.</p></div>
+      <div class="team-grid">
+        <article class="person"><div class="avatar">LH</div><h3>Lenka Havlasová</h3><p>Členka týmu</p><div class="person-contact"><div><span class="team-phone-label">Telefon</span><a href="tel:+420773758405">773 758 405</a></div><div><span class="team-email-label">E-mail</span><a href="mailto:havlasova@adamcova.com">havlasova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">LCH</div><h3>Lucie Chybová</h3><p>Členka týmu</p><div class="person-contact"><div><span class="team-phone-label">Telefon</span><a href="tel:+420603244354">603 244 354</a></div><div><span class="team-email-label">E-mail</span><a href="mailto:chybova@adamcova.com">chybova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">PF</div><h3>Petra Foltínová</h3><p>Členka týmu</p><div class="person-contact"><div><span class="team-phone-label">Telefon</span><a href="tel:+420777454267">777 454 267</a></div><div><span class="team-email-label">E-mail</span><a href="mailto:foltinova@adamcova.com">foltinova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">AL</div><h3>Anna Lizáková</h3><p>Mzdové účetnictví</p><div class="person-contact"><div><span class="team-phone-label">Telefon</span><a href="tel:+420773758406">773 758 406</a></div><div><span class="team-email-label">E-mail</span><a href="mailto:anicka@adamcova.com">anicka@adamcova.com</a></div></div></article>
+      </div>
+      <p class="team-note">Telefonní čísla můžete otevřít klepnutím a rovnou zavolat. E-mailové odkazy otevřou novou zprávu ve vaší e-mailové aplikaci.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="container"><div class="section-head"><div class="kicker">Jsme vám k dispozici</div><h2>Kontaktujte naši kancelář.</h2><p class="lead">Pro informace o našich službách nebo sjednání úvodní konzultace nás kontaktujte prostřednictvím formuláře či e-mailu.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Kontaktní informace</h3>
+          <div class="contact-line"><small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Kontaktní osoba</small><strong>Soňa Adamcová</strong></div>
+          <div class="contact-line"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 9 3.2l2 4.7-2 1.5a15 15 0 0 0 5.6 5.6l1.5-2 4.7 2-.6 2.4a2 2 0 0 1-2.1 1.5A16.5 16.5 0 0 1 5.1 5.9a2 2 0 0 1 1.5-2.1Z"/></svg>Telefon</small><strong><a href="tel:+420606114787">606 114 787</a></strong></div>
+          <div class="contact-line"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg>Daňový poradce</small><strong>Číslo 3743</strong></div>
+          <div class="contact-line"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kancelář</small><strong>Starobělská 1937/4</strong></div>
+          <div class="contact-line"><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>E-mail</small><strong><a href="mailto:sona@adamcova.com">sona@adamcova.com</a></strong></div>
+        </div>
+        <form class="form" onsubmit="return sendContactEmail(event)">
+          <h3>Napište nám</h3>
+          <label for="name">Vaše jméno</label><input id="name" name="name" placeholder="Jméno a příjmení" required>
+          <label for="email">Váš e-mail</label><input id="email" name="email" type="email" placeholder="vas@email.cz" required>
+          <label for="subject">Předmět</label><input id="subject" name="subject" placeholder="S čím vám můžeme pomoci?">
+          <label for="message">Vaše zpráva</label><textarea id="message" name="message" placeholder="Napište nám..." required></textarea>
+          <small>Po odeslání se otevře vaše e-mailová aplikace s připravenou zprávou pro kancelář na sona@adamcova.com. Zprávu ještě potvrdíte kliknutím na Odeslat.</small>
+          <button class="btn" type="submit">Odeslat zprávu&nbsp; →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container foot"><div><b>ADAMCOVÁ.com</b> · Účetnictví, daně a mzdy</div><div>© <span id="year"></span> Adamcová · Všechna práva vyhrazena</div></div></footer>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Jemné nástupní animace při posouvání stránky
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .intro-grid > div, .service, .promise-grid > div, .person, .contact-card, .form'
+  );
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add('visible'));
+  }
+
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navigation').classList.remove('open')));
+
+  function sendContactEmail(event){
+    event.preventDefault();
+    const form=event.currentTarget;
+    if(!form.reportValidity()) return false;
+    const name=document.getElementById('name').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const subject=document.getElementById('subject').value.trim() || 'Zpráva z webu ADAMCOVÁ';
+    const message=document.getElementById('message').value.trim();
+    const body=[
+      'Dobrý den,',
+      '',
+      message,
+      '',
+      '---',
+      'Jméno: '+name,
+      'E-mail pro odpověď: '+email
+    ].join('\\n');
+    const mailto='mailto:sona@adamcova.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.location.href=mailto;
+    return false;
+  }
+</script>
+</body>
+</html>
